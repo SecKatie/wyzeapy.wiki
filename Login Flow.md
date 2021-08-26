@@ -1,1 +1,0 @@
-Wyze Labs has provided a pupeteer script for the login flow: [Pupeteer Script]("files/Auth Login.postman_collection.json" "Auth Login JSON")
