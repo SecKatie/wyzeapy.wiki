@@ -1,0 +1,181 @@
+{
+	"info": {
+		"_postman_id": "ebd6dc63-d25b-4a28-9b4a-12583cd58629",
+		"name": "Auth Login",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Initial Login",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Api-Key",
+						"value": "<API Key>",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"email\":\"\",\n\t\"password\":\"<3 times MD5 hash>\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://auth-prod.api.wyze.com/user/login",
+					"protocol": "https",
+					"host": [
+						"auth-prod",
+						"api",
+						"wyze",
+						"com"
+					],
+					"path": [
+						"user",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Send SMS For Login",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "X-Api-Key",
+						"value": "<API-KEY>",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://auth-beta.api.wyze.com/user/login/sendSmsCode?mfaPhoneType=<Primary|Backup>&sessionId=<Session Id retrieved from Login Response>&userId=<User Id From Login Response>",
+					"protocol": "https",
+					"host": [
+						"auth-beta",
+						"api",
+						"wyze",
+						"com"
+					],
+					"path": [
+						"user",
+						"login",
+						"sendSmsCode"
+					],
+					"query": [
+						{
+							"key": "mfaPhoneType",
+							"value": "<Primary|Backup>"
+						},
+						{
+							"key": "sessionId",
+							"value": "<Session Id retrieved from Login Response>"
+						},
+						{
+							"key": "userId",
+							"value": "<User Id From Login Response>"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login With TOTP",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "<API KEY>",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"email\":\"\",\r\n\t\"password\":\"<3 times MD5 hash>\",\r\n    \"mfa_type\":\"TotpVerificationCode\",\r\n    \"verification_code\": \"<Code from TOTP App>\",\r\n    \"verification_id\": \"<App Id - Can be cached for future login requests to make it a single request>\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://auth-prod.api.wyze.com/user/login",
+					"protocol": "https",
+					"host": [
+						"auth-prod",
+						"api",
+						"wyze",
+						"com"
+					],
+					"path": [
+						"user",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login With SMS",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "<API Key>",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"email\":\"\",\r\n\t\"password\":\"<3 times MD5 hash>\",\r\n    \"mfa_type\":\"PrimaryPhone\",\r\n    \"verification_code\": \"<Code from SMS>\",\r\n    \"verification_id\": \"<SMS Verification Id from sending the SMS Code>\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://auth-prod.api.wyze.com/user/login",
+					"protocol": "https",
+					"host": [
+						"auth-prod",
+						"api",
+						"wyze",
+						"com"
+					],
+					"path": [
+						"user",
+						"login"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
